@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # 🔮 Projeto LILITH: Assistente Virtual de Voz
 
 O **Projeto LILITH** é um assistente virtual de voz inteligente, ágil, altamente resiliente e customizável desenvolvido em Python. Ele possui duas vertentes principais: uma versão integrada com a inteligência artificial da OpenAI para interações naturais e uma versão focada em comandos locais (offline/direct) com memória integrada e visão computacional (OCR).
