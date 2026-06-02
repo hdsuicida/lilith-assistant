@@ -1,0 +1,44 @@
+# Cache do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Ambientes Virtuais
+venv/
+.venv/
+env/
+ENV/
+bin/
+lib/
+include/
+
+# Distribuição / Compilação (PyInstaller e empacotamento)
+build/
+dist/
+out/
+*.egg-info/
+.eggs/
+
+# Arquivos de Dados Locais e Memória (Essencial para não subir histórico pessoal no Github)
+memoria.json
+
+# Arquivos temporários criados em tempo de execução
+*.wav
+*.tmp
+
+# Configurações de IDEs (VS Code, PyCharm, etc.)
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Arquivos do Sistema Operacional
+Thumbs.db
+Desktop.ini
+.DS_Store
