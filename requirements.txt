@@ -7,3 +7,5 @@ pytesseract
 pillow
 openai
 pyinstaller
+python-dotenv
+pytest
