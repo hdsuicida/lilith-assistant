@@ -10,6 +10,8 @@ a = Analysis(
         'speech_recognition', 
         'scipy.io.wavfile', 
         'pyttsx3', 
+        'pyttsx3.drivers',
+        'pyttsx3.drivers.sapi5',
         'pyautogui', 
         'pytesseract', 
         'PIL', 

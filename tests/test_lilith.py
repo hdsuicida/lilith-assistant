@@ -59,11 +59,12 @@ class TestMemoria:
 
     def setup_method(self):
         """Usa um arquivo temporário para não poluir o memoria.json real."""
+        import importlib
+        import lilith.config as cfg
         import lilith.memoria as mem_module
-        self._mem_module = mem_module
 
-        # Salva o arquivo original e substitui por um temporário
-        self._original_file = mem_module.MEMORY_FILE if hasattr(mem_module, 'MEMORY_FILE') else None
+        self._mem_module = mem_module
+        self._original_cfg = cfg.MEMORY_FILE
         self._tmp = tempfile.NamedTemporaryFile(
             delete=False, suffix=".json", mode="w", encoding="utf-8"
         )
@@ -71,14 +72,18 @@ class TestMemoria:
         self._tmp.close()
 
         # Redireciona o módulo para o arquivo temporário
-        import lilith.config as cfg
-        self._original_cfg = cfg.MEMORY_FILE
         cfg.MEMORY_FILE = self._tmp.name
+        importlib.reload(mem_module)
 
     def teardown_method(self):
         """Restaura o arquivo original e remove o temporário."""
+        import importlib
         import lilith.config as cfg
+        import lilith.memoria as mem_module
+
         cfg.MEMORY_FILE = self._original_cfg
+        importlib.reload(mem_module)
+
         if os.path.exists(self._tmp.name):
             os.unlink(self._tmp.name)
 
@@ -96,6 +101,17 @@ class TestMemoria:
         salvar_ultimo("abrir spotify")
         assert ja_fez("abrir spotify") is True
         assert ja_fez("abrir discord") is False
+
+    def test_ja_fez_cooldown_expirado(self):
+        from lilith.memoria import salvar_ultimo, ja_fez
+        salvar_ultimo("abrir spotify")
+        assert ja_fez("abrir spotify") is True
+
+        # Simula a passagem do tempo
+        import lilith.memoria as mem_module
+        mem_module._ultimo_tempo -= 4.0  # subtrai 4 segundos do timestamp
+
+        assert ja_fez("abrir spotify") is False
 
     def test_ja_fez_falso_inicialmente(self):
         from lilith.memoria import ja_fez

@@ -6,7 +6,17 @@ a = Analysis(
     pathex=[],
     binaries=[],
     datas=[],
-    hiddenimports=[],
+    hiddenimports=[
+        'sounddevice', 
+        'speech_recognition', 
+        'scipy.io.wavfile', 
+        'pyttsx3', 
+        'pyttsx3.drivers',
+        'pyttsx3.drivers.sapi5',
+        'pyautogui', 
+        'pytesseract', 
+        'PIL'
+    ],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

@@ -13,6 +13,12 @@ from scipy.io.wavfile import write
 import pyttsx3
 from openai import OpenAI
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 # =========================
 # CLIENTE OPENAI
 # =========================
@@ -28,8 +34,16 @@ engine = pyttsx3.init()
 engine.setProperty('rate', 180)
 
 voices = engine.getProperty('voices')
+voz_pt_encontrada = False
 if voices:
-    engine.setProperty('voice', voices[0].id)
+    for voz in voices:
+        lang_str = str(voz.languages).lower() if hasattr(voz, "languages") else ""
+        if "pt-br" in lang_str or "pt" in lang_str or "portuguese" in voz.name.lower() or "brazil" in voz.name.lower():
+            engine.setProperty('voice', voz.id)
+            voz_pt_encontrada = True
+            break
+    if not voz_pt_encontrada:
+        engine.setProperty('voice', voices[0].id)
 
 def falar(texto):
     print("Lilith:", texto)
@@ -77,7 +91,9 @@ def ouvir():
         texto = r.recognize_google(audio_data, language="pt-BR")
         print("Você:", texto)
         return normalizar(texto)  # Retorna o áudio convertido e normalizado
-    except Exception:
+    except Exception as e:
+        print(f"\n[Erro de Áudio] Falha na gravação ou transcrição: {e}")
+        time.sleep(2.0)
         return ""
     finally:
         # Garante a limpeza do arquivo temporário (.wav) para não encher o disco

@@ -21,8 +21,16 @@ _engine = pyttsx3.init()
 _engine.setProperty("rate", 175)
 
 _voices = _engine.getProperty("voices")
+_voz_pt_encontrada = False
 if _voices:
-    _engine.setProperty("voice", _voices[0].id)
+    for voz in _voices:
+        lang_str = str(voz.languages).lower() if hasattr(voz, "languages") else ""
+        if "pt-br" in lang_str or "pt" in lang_str or "portuguese" in voz.name.lower() or "brazil" in voz.name.lower():
+            _engine.setProperty("voice", voz.id)
+            _voz_pt_encontrada = True
+            break
+    if not _voz_pt_encontrada:
+        _engine.setProperty("voice", _voices[0].id)
 
 
 def falar(texto: str, prefixo: str = "Lilith") -> None:
@@ -86,7 +94,9 @@ def ouvir(prefixo: str = "🎤 Ouvindo...") -> str:
         print("Você:", texto)
         return normalizar(texto)
 
-    except Exception:
+    except Exception as e:
+        print(f"\n[Erro de Áudio] Falha na gravação ou transcrição: {e}")
+        time.sleep(2.0)
         return ""
 
     finally:
