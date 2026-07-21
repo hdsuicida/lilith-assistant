@@ -37,6 +37,8 @@ MANIFEST
 
 # Arquivos de Dados Locais e Memória (não subir histórico pessoal no GitHub)
 memoria.json
+Cérebro da Lilith/
+
 
 # Variáveis de ambiente — NUNCA commitar a chave da API!
 .env

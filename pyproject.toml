@@ -1,0 +1,39 @@
+[project]
+name = "projeto-lilith"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "click>=8.4.2",
+    "elevenlabs>=2.58.0",
+    "faster-whisper>=1.2.1",
+    "nvidia-cublas-cu12>=12.9.2.10",
+    "nvidia-cudnn-cu12>=9.24.0.43",
+    "openai>=2.46.0",
+    "pillow>=12.3.0",
+    "playsound3>=3.3.1",
+    "pyautogui>=0.9.54",
+    "pyinstaller>=6.21.0",
+    "pystray>=0.19.5",
+    "pytesseract>=0.3.13",
+    "pytest>=9.1.1",
+    "python-dotenv>=1.2.2",
+    "pyttsx3>=2.99",
+    "scipy>=1.18.0",
+    "sounddevice>=0.5.5",
+    "speechrecognition>=3.17.0",
+]
+
+[project.scripts]
+lili = "lili_cli:cli"
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["lilith"]
